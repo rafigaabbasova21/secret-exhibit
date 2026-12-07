@@ -310,10 +310,11 @@ export class Museum {
   }
 
   /* ---------- экспонат ---------- */
-  setExhibit(id) {
+  async setExhibit(id) {
     if (this.current) this.turntable.remove(this.current.group);
     if (!this.exhibits[id]) this.exhibits[id] = BUILDERS[id](this.materials);
     this.current = this.exhibits[id];
+    if (this.current.ready) await this.current.ready; // модели-сканы загружаются из файла
     this.turntable.add(this.current.group);
     this.turntable.rotation.y = 0;
     this.target.set(0, PEDESTAL_H + this.current.viewHeight * 0.9, 0);

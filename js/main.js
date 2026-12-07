@@ -42,7 +42,7 @@ async function openExhibit(id) {
   await nextFrame();
   try {
     if (!museum) museum = window.__museum = new Museum($('scene'));
-    museum.setExhibit(id);
+    await museum.setExhibit(id);
     museum.setMode('menu');
     museum.start();
   } catch (err) {
