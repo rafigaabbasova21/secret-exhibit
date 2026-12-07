@@ -1,9 +1,9 @@
 import * as THREE from './three.js';
 import { OrbitView, HeadLook } from './controls.js';
 import { createMaterials } from './materials.js';
-import { buildHeaddress } from './exhibits/headdress.js';
-import { buildAxe } from './exhibits/axe.js';
-import { buildBridle } from './exhibits/bridle.js';
+import { buildTomyris } from './exhibits/tomyris.js';
+import { buildHerodotus } from './exhibits/herodotus.js';
+import { buildYurt } from './exhibits/yurt.js';
 
 const ROOM = 12;            // зал 12 × 12 м
 const ROOM_H = 5;
@@ -12,7 +12,7 @@ const PEDESTAL_W = 0.56;
 const VR_EYE = new THREE.Vector3(0, 1.5, 1.0);   // точка зрения в VR (неподвижна)
 const ROTATION_SPEED = (Math.PI * 2) / 26;          // полный оборот за 26 с
 
-const BUILDERS = { 1: buildHeaddress, 2: buildAxe, 3: buildBridle };
+const BUILDERS = { 1: buildTomyris, 2: buildHerodotus, 3: buildYurt };
 
 export class Museum {
   constructor(canvas) {
@@ -298,7 +298,7 @@ export class Museum {
     s.add(key);
 
     // Заполняющий свет спереди-сбоку и контровой сзади
-    const fill = new THREE.SpotLight(0xffe9cf, 28, 0, 0.22, 1, 2);
+    const fill = new THREE.SpotLight(0xffe9cf, 42, 0, 0.22, 1, 2);
     fill.position.set(2.2, 3.8, 2.8);
     fill.target = aim;
     s.add(fill);

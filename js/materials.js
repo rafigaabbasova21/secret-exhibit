@@ -118,11 +118,37 @@ export function createMaterials() {
     color: `diffuseColor.rgb *= 0.9 + 0.12 * fbm3(vObjPos * 300.0);`,
   });
 
+  // Белый мрамор скульптуры (лёгкие серые прожилки, мягкий блеск)
+  const marble = patch(new THREE.MeshPhysicalMaterial({
+    color: 0xe9e4da, metalness: 0.0, roughness: 0.42, clearcoat: 0.15, clearcoatRoughness: 0.5,
+    sheen: 0.4, sheenColor: new THREE.Color(0xfff4e6), sheenRoughness: 0.8, envMapIntensity: 0.7,
+  }), 'marble', {
+    color: `
+      float mN = fbm3(vObjPos * 18.0);
+      float mV = pow(1.0 - abs(sin(vObjPos.y * 40.0 + vObjPos.x * 25.0 + mN * 9.0)), 18.0);
+      diffuseColor.rgb *= 0.95 + 0.06 * fbm3(vObjPos * 90.0);
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.62, 0.62), mV * 0.35);
+    `,
+  });
+
+  // Скульптурная бронза: тёмная, тёплая, с лёгкой неравномерной патиной
+  const sculptBronze = patch(new THREE.MeshStandardMaterial({
+    color: 0x6f4d33, metalness: 0.85, roughness: 0.4, envMapIntensity: 1.1,
+  }), 'sculptBronze', {
+    color: `
+      float sN = fbm3(vObjPos * 40.0);
+      float sF = fbm3(vObjPos * 160.0 + 2.0);
+      diffuseColor.rgb *= 0.6 + 0.4 * sN;
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.16, 0.12, 0.08), smoothstep(0.62, 0.8, sF) * 0.5);
+    `,
+    rough: `roughnessFactor = clamp(roughnessFactor + (sF - 0.5) * 0.25, 0.2, 0.8);`,
+  });
+
   const standMetal = new THREE.MeshStandardMaterial({
     color: 0x1a1a1c, metalness: 0.8, roughness: 0.35, envMapIntensity: 0.8,
   });
 
   const darkInner = new THREE.MeshStandardMaterial({ color: 0x1a0705, roughness: 1 });
 
-  return { gold, bronze, wood, felt, leather, mannequin, standMetal, darkInner };
+  return { gold, bronze, wood, felt, leather, mannequin, standMetal, darkInner, marble, sculptBronze, patch };
 }
