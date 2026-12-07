@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Секретный экспонат</title>
+  <meta name="description" content="Виртуальный музей для урока истории Казахстана: тайный экспонат в VR.">
+  <meta name="theme-color" content="#0d0d0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Экспонат">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Главный экран -->
+  <section id="home" class="screen is-active" aria-label="Главная">
+    <div class="home-inner">
+      <p class="eyebrow">Виртуальный музей</p>
+      <h1 class="title">СЕКРЕТНЫЙ<br>ЭКСПОНАТ</h1>
+      <div class="rule" aria-hidden="true"><span></span></div>
+      <nav class="exhibit-list">
+        <button class="exhibit-btn" data-exhibit="1"><span class="num">I</span><span class="label">Экспонат №1</span></button>
+        <button class="exhibit-btn" data-exhibit="2"><span class="num">II</span><span class="label">Экспонат №2</span></button>
+        <button class="exhibit-btn" data-exhibit="3"><span class="num">III</span><span class="label">Экспонат №3</span></button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Музей -->
+  <section id="museum" class="screen" aria-label="Музей">
+    <canvas id="scene"></canvas>
+
+    <div id="loader" class="loader" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Подготовка зала…</p>
+    </div>
+
+    <div id="menu" class="menu" hidden>
+      <div class="menu-card">
+        <p class="eyebrow" id="menu-title">Экспонат №1</p>
+        <button id="btn-start" class="btn btn-primary">Начать просмотр</button>
+        <button id="btn-vr" class="btn btn-gold">Включить VR</button>
+        <p class="hint">Для VR понадобится доступ к датчикам движения телефона</p>
+        <button id="btn-back" class="btn btn-ghost">Назад</button>
+        <p id="menu-msg" class="msg" hidden></p>
+      </div>
+    </div>
+
+    <div id="hud" class="hud" hidden>
+      <button id="hud-back" class="btn btn-ghost btn-small">Назад</button>
+      <button id="hud-vr" class="btn btn-gold btn-small">Включить VR</button>
+      <p id="hud-tip" class="hud-tip">Проведите пальцем или мышью, чтобы осмотреть экспонат</p>
+    </div>
+
+    <div id="vr-exit" class="vr-exit" hidden>
+      <button id="vr-back" class="btn btn-ghost">Назад</button>
+    </div>
+
+    <div id="rotate" class="rotate" hidden>
+      <div class="phone-icon" aria-hidden="true"></div>
+      <p>Поверните телефон горизонтально<br>и вставьте его в VR-очки</p>
+    </div>
+  </section>
+
+  <noscript><p class="noscript">Для работы сайта включите JavaScript.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
